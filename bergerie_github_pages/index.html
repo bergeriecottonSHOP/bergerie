@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== SEO BÁSICO — edita estas líneas con tu info real ===== -->
+<title>Bergerie — Boxers de algodón peinado</title>
+<meta name="description" content="Bergerie: boxers de algodón peinado en negro, dorado y blanco. Elige color, talla y cantidad, y haz tu pedido directo por WhatsApp o correo.">
+<link rel="canonical" href="https://www.bergerie.com/">
+<meta property="og:title" content="Bergerie — Boxers de algodón peinado">
+<meta property="og:description" content="Ropa interior hecha para quedarse. Elige color, talla y cantidad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.bergerie.com/">
+<meta property="og:image" content="https://www.bergerie.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- ============================================================ -->
+
+<link rel="icon" id="faviconLink" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="announce" id="announceBar"></div>
+
+<header>
+  <nav class="wrap">
+    <div class="logo" id="navLogo">
+      <span class="logo-icon" id="navLogoIcon"></span>
+      <span class="logo-text" id="navLogoText"></span>
+    </div>
+    <div class="nav-links">
+      <a href="#catalogo" data-i18n="nav.catalog"></a>
+      <a href="#historia" data-i18n="nav.story"></a>
+      <a href="#comentarios" data-i18n="nav.comments"></a>
+      <a href="#contacto" data-i18n="nav.contact"></a>
+    </div>
+    <div class="nav-right">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-label="Cambiar idioma / Change language">
+        <span class="lang-opt" id="langEs">ES</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" id="langEn">EN</span>
+      </button>
+      <button class="cart-btn" onclick="toggleDrawer(true)">
+        <span data-i18n="nav.order"></span> <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="heroSection">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <span class="eyebrow" id="heroEyebrow"></span>
+    <h1 id="heroTitle"></h1>
+    <p class="lead" id="heroLead"></p>
+    <div class="hero-rule"></div>
+    <a href="#catalogo" class="hero-cta" id="heroCta"></a>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+<div class="fold"></div>
+
+<!-- ===== TEMPORIZADOR DE OFERTA ===== -->
+<section class="countdown" id="countdownSection">
+  <div class="wrap countdown-inner">
+    <p class="countdown-label" id="countdownLabel"></p>
+    <div class="countdown-timer" id="countdownTimer">
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cdDays">00</span>
+        <span class="countdown-tag" id="cdDaysLabel"></span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cdHours">00</span>
+        <span class="countdown-tag" id="cdHoursLabel"></span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cdMinutes">00</span>
+        <span class="countdown-tag" id="cdMinutesLabel"></span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cdSeconds">00</span>
+        <span class="countdown-tag" id="cdSecondsLabel"></span>
+      </div>
+    </div>
+    <a href="#catalogo" class="countdown-cta" id="countdownCta"></a>
+  </div>
+</section>
+<!-- ===== FIN TEMPORIZADOR ===== -->
+
+<!-- ===== GALERÍA / CARRUSEL DE IMÁGENES (justo debajo del temporizador) =====
+     Para agregar o quitar fotos, edita "gallery.images" en config.js.
+     No necesitas tocar este archivo. ===== -->
+<section class="gallery-section" id="gallerySection">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="galleryTitle"></h2>
+    </div>
+    <div class="gallery-media" id="galleryCarouselWrap"></div>
+    <div class="gallery-thumbs" id="galleryThumbs"></div>
+  </div>
+</section>
+<!-- ===== FIN GALERÍA ===== -->
+
+<section class="section" id="catalogo">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="catalogTitle"></h2>
+      <p class="note" id="catalogNote"></p>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="wrap benefits-row" id="benefitsRow"></div>
+</section>
+
+<section class="lookbook" id="lookbookSection">
+  <div class="lookbook-shine"></div>
+  <div class="lookbook-inner">
+    <p class="lookbook-eyebrow">BERGERIE</p>
+    <h2 id="lookbookQuote"></h2>
+    <span class="lookbook-attr" id="lookbookAttr"></span>
+  </div>
+</section>
+
+<div class="fold inverse"></div>
+
+<section class="about" id="historia">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--wool)" id="aboutEyebrow"></span>
+      <h2 id="aboutTitle"></h2>
+      <p id="aboutText"></p>
+      <div class="stat-row" id="aboutStats"></div>
+    </div>
+    <div>
+      <svg viewBox="0 0 200 200" width="100%" class="about-emblem">
+        <rect width="200" height="200" fill="none"/>
+        <path d="M20 60 Q100 20 180 60 L180 160 Q100 190 20 160 Z" fill="none" stroke="#F7F5EF" stroke-width="1.4" opacity="0.5"/>
+        <path d="M40 75 Q100 45 160 75 L160 145 Q100 170 40 145 Z" fill="none" stroke="#C6A15B" stroke-width="1.4" class="emblem-pulse"/>
+        <circle cx="100" cy="108" r="26" fill="none" stroke="#C6A15B" stroke-width="1.4" class="emblem-pulse-slow"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECCIÓN DE COMENTARIOS ===== -->
+<div class="fold"></div>
+
+<section class="comments-section" id="comentarios">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="commentsTitle" data-i18n="comments.title"></h2>
+      <p class="note" id="commentsNote" data-i18n="comments.subtitle"></p>
+    </div>
+
+    <!-- Formulario para agregar comentario -->
+    <div class="comment-form">
+      <div class="form-group">
+        <label for="commentName" data-i18n="comments.name"></label>
+        <input type="text" id="commentName" data-i18n-placeholder="comments.namePlaceholder" placeholder="Tu nombre" required>
+      </div>
+      <div class="form-group">
+        <label for="commentEmail" data-i18n="comments.email"></label>
+        <input type="email" id="commentEmail" data-i18n-placeholder="comments.emailPlaceholder" placeholder="tu@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="commentText" data-i18n="comments.message"></label>
+        <textarea id="commentText" data-i18n-placeholder="comments.messagePlaceholder" placeholder="Cuéntanos tu experiencia..." rows="4" required></textarea>
+      </div>
+
+      <!-- ===== SUBIDA DE FOTOS ===== -->
+      <div class="form-group">
+        <label id="photoLabel">Fotos (opcional)</label>
+        <div class="photo-upload" id="photoDropzone">
+          <input type="file" id="commentPhotos" accept="image/*" multiple hidden>
+          <svg class="photo-upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 16V4M12 4L7 9M12 4L17 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="photo-upload-text" id="photoUploadText">Arrastra tus fotos aquí o <b>elige archivos</b></p>
+          <span class="photo-upload-hint" id="photoUploadHint">Máx. 3 fotos · JPG o PNG · 5MB c/u</span>
+        </div>
+        <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+      </div>
+      <!-- ===== FIN SUBIDA DE FOTOS ===== -->
+
+      <div class="form-group">
+        <label data-i18n="comments.rating"></label>
+        <div class="rating-stars">
+          <input type="radio" name="rating" value="5" id="star5"><label for="star5">★</label>
+          <input type="radio" name="rating" value="4" id="star4"><label for="star4">★</label>
+          <input type="radio" name="rating" value="3" id="star3"><label for="star3">★</label>
+          <input type="radio" name="rating" value="2" id="star2"><label for="star2">★</label>
+          <input type="radio" name="rating" value="1" id="star1"><label for="star1">★</label>
+        </div>
+      </div>
+      <button class="submit-comment" id="submitComment" data-i18n="comments.submit"></button>
+    </div>
+
+    <!-- Lista de comentarios -->
+    <div class="comments-list" id="commentsList"></div>
+  </div>
+</section>
+
+<!-- ===== FIN SECCIÓN DE COMENTARIOS ===== -->
+
+<footer id="contacto">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <div class="logo" id="footLogo"></div>
+      <small id="footTagline"></small>
+      <small><span data-i18n="foot.whatsapp"></span> · <span id="footWhats"></span></small>
+      <small><span data-i18n="foot.email"></span> · <span id="footEmail"></span></small>
+    </div>
+
+    <div class="foot-col" id="footGeneralCol">
+      <button class="foot-col-head" onclick="toggleFootCol(this)">
+        <span id="footGeneralTitle"></span>
+        <svg class="foot-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <ul class="foot-links" id="footGeneralLinks"></ul>
+    </div>
+
+    <div class="foot-col" id="footWholesaleCol">
+      <button class="foot-col-head" onclick="toggleFootCol(this)">
+        <span id="footWholesaleTitle"></span>
+        <svg class="foot-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <ul class="foot-links">
+        <li><a href="#" id="footWholesaleLink" target="_blank" rel="noopener"></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot-social wrap" id="footSocial"></div>
+
+  <div class="foot-bottom">
+    <p id="footRightsText"></p>
+    <div class="foot-payment" id="footPayment"></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleDrawer(false)"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 data-i18n="drawer.title"></h3>
+    <button class="close-btn" onclick="toggleDrawer(false)">&times;</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-footer">
+    <div class="total-row"><span data-i18n="drawer.total"></span><b id="cartTotal">$0</b></div>
+    <button class="send-btn send-whatsapp" onclick="sendOrder('whatsapp')" data-i18n="drawer.sendWhats"></button>
+    <button class="send-btn send-email" onclick="sendOrder('email')" data-i18n="drawer.sendEmail"></button>
+    <p class="drawer-note" data-i18n="drawer.note"></p>
+  </div>
+</div>
+
+<a href="#" class="wa-float" id="waFloat" target="_blank" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.6.7 5.1 2 7.3L2 30l6.9-1.8c2.1 1.2 4.5 1.8 7.1 1.8 7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.1 1.1 1.1-4-.3-.5c-1.3-2-2-4.3-2-6.7 0-6.6 5.4-12 12-12s12 5.4 12 12-5.4 12-12 12zm6.6-8.9c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2s-.9 1.2-1.1 1.4-.4.3-.8.1c-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.6.2-.2.2-.4.3-.6.1-.2.1-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5s-1.2 1.2-1.2 2.9 1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<!-- ===== BOTÓN VOLVER ARRIBA ===== -->
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 19V5M12 5L5 12M12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<!-- ===== FIN BOTÓN VOLVER ARRIBA ===== -->
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<!-- Firebase (para que los comentarios se guarden en la nube y los vean todos los visitantes) -->
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/comments.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
